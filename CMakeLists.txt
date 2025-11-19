@@ -1,6 +1,12 @@
 cmake_minimum_required(VERSION 3.28)
 
 project(msft_proxy4 VERSION 4.0.1 LANGUAGES CXX)
+
+# Enforce C++23 standard (required for static operator())
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
 add_library(msft_proxy4 INTERFACE)
 set_target_properties(msft_proxy4 PROPERTIES EXPORT_NAME proxy)
 add_library(msft_proxy4::proxy ALIAS msft_proxy4)

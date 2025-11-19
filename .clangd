@@ -1,0 +1,11 @@
+CompileFlags:
+  CompilationDatabase: build
+  Compiler: /opt/homebrew/opt/llvm@19/bin/clang++
+
+Diagnostics:
+  UnusedIncludes: None
+  ClangTidy:
+    Add: [performance-*, modernize-*, bugprone-*]
+    Remove: [modernize-use-trailing-return-type]
+    CheckOptions:
+      ClangTidyBinary: /opt/homebrew/opt/llvm@19/bin/clang-tidy

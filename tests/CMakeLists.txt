@@ -49,6 +49,15 @@ endif()
 
 gtest_discover_tests(msft_proxy_tests)
 
+# Standalone example executable
+add_executable(proxy_example_main proxy_example_main.cpp)
+target_link_libraries(proxy_example_main PRIVATE msft_proxy4::proxy)
+if(MSVC)
+  target_compile_options(proxy_example_main PRIVATE /W4)
+else()
+  target_compile_options(proxy_example_main PRIVATE -Wall -Wextra -Wpedantic $<$<CXX_COMPILER_ID:Clang>:-Wno-c++2b-extensions>)
+endif()
+
 if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
   add_executable(msft_proxy_freestanding_tests freestanding/proxy_freestanding_tests.cpp)
   target_compile_options(msft_proxy_freestanding_tests PRIVATE -ffreestanding -fno-exceptions -fno-rtti -Wall -Wextra -Wpedantic -Werror $<$<CXX_COMPILER_ID:Clang>:-Wno-c++2b-extensions>)

@@ -1,3 +1,4 @@
 # Ignore build directories
 build/
 Testing/
+.DS_Store
