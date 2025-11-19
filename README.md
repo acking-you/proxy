@@ -2,6 +2,9 @@
 
 This repository is a configuration example fork of [microsoft/proxy](https://github.com/microsoft/proxy), demonstrating how to set up a modern C++ development environment in VSCode.
 
+
+For more details about `proxy`.You can see [proxy-internals-en.md](./docs/proxy-internals-en.md) or [proxy-internals-zh.md](./docs/proxy-internals-zh.md).
+
 ## Configuration Overview
 
 This project showcases the following best practices:
